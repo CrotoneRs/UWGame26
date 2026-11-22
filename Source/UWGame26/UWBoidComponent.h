@@ -12,6 +12,8 @@ class UWGAME26_API UUWBoidComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
+    friend class UUWBoidSystem;
+
 public:
 
 	UUWBoidComponent();

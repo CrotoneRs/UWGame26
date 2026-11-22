@@ -7,16 +7,21 @@
 #include "Subsystems/WorldSubsystem.h"
 #include "UWBoidSystem.generated.h"
 
-/**
- * 
- */
+USTRUCT()
+struct FBoidComponentData
+{
+    GENERATED_BODY()
+
+    FVector Position;
+    FVector Velocity;
+};
+
 UCLASS()
 class UWGAME26_API UUWBoidSystem : public UTickableWorldSubsystem
 {
 	GENERATED_BODY()
 
-	UPROPERTY()
-    TArray<const UUWBoidComponent*> BoidComponents;
+	UPROPERTY() TMap<const UUWBoidComponent*, FBoidComponentData> BoidComponents;
 
 public:
 
@@ -32,4 +37,17 @@ public:
         RETURN_QUICK_DECLARE_CYCLE_STAT(UBoidSubsystem, STATGROUP_Tickables);
     }
 
+private:
+
+    FVector ApplyAlignment(const UUWBoidComponent* BoidComponent, const FBoidComponentData& ComponentData);
+    FVector ApplyCohesion(const UUWBoidComponent* BoidComponent, const FBoidComponentData& ComponentData);
+    FVector ApplySeparation(const UUWBoidComponent* BoidComponent, const FBoidComponentData& ComponentData);
+
+private:
+
+    float GroupRadius = 300.f;
+
+    float AlignmentWeight = 1.2f;
+    float CohesionWeight = 1.2f;
+    float SeparationWeight = 1.0f;
 };
