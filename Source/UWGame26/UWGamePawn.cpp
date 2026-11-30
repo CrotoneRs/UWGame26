@@ -8,6 +8,7 @@ void AUWGamePawn::SetupPlayerInputComponent(class UInputComponent* PlayerInputCo
     if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
     {
         EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AUWGamePawn::Move);
+        EnhancedInputComponent->BindAction(CameraAction, ETriggerEvent::Triggered, this, &AUWGamePawn::Camera);
     }
     else
     {
@@ -62,5 +63,16 @@ void AUWGamePawn::Move(const FInputActionValue& Value)
 
         AddMovementInput(ForwardVector, MovementVector.X);
         AddMovementInput(SidewaysVector, MovementVector.Y);
+    }
+}
+
+void AUWGamePawn::Camera(const struct FInputActionValue& Value)
+{
+    FVector2D MovementVector = Value.Get<FVector2D>();
+
+    if (AController* PawnController = GetController())
+    {
+        AddControllerYawInput(MovementVector.X);
+        AddControllerPitchInput(MovementVector.Y);
     }
 }
