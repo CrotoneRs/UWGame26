@@ -2,6 +2,7 @@
 
 
 #include "UWBoidSystem.h"
+#include "UWBoidActor.h"
 
 void UUWBoidSystem::RegisterComponent(const UUWBoidComponent* BoidComponent)
 {
@@ -9,7 +10,9 @@ void UUWBoidSystem::RegisterComponent(const UUWBoidComponent* BoidComponent)
     {
         const FVector& Position = BoidComponent->GetOwner()->GetActorLocation();
 
-        BoidComponents.Add(BoidComponent, FBoidComponentData{ Position, FVector::ZeroVector });
+        auto* OwnerActor = Cast<AUWBoidActor>(BoidComponent->GetOwner());
+
+        BoidComponents.Add(BoidComponent, FBoidComponentData{ Position, FVector::ZeroVector, OwnerActor->IsAlone() });
     }
 }
 
@@ -48,6 +51,8 @@ void UUWBoidSystem::Tick(float DeltaTime)
             Owner->SetActorRotation(ComponentData.Velocity.Rotation());
         }
     }
+
+    // Calculate whether the sheep is alone or not ..
 }
 
 FVector UUWBoidSystem::ApplyAlignment(const UUWBoidComponent* BoidComponent, const FBoidComponentData& ComponentData)

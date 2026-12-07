@@ -14,6 +14,8 @@ struct FBoidComponentData
 
     FVector Position;
     FVector Velocity;
+
+    bool bIsAlone;
 };
 
 UCLASS()

@@ -19,4 +19,12 @@ public:
 
 	AUWBoidActor();
 
+	UPROPERTY()
+	bool bIsAlone = false;
+
+	UPROPERTY()
+	int32 Points = 0u;
+
+	UFUNCTION(BlueprintCallable)
+	bool IsAlone() { return bIsAlone; }
 };

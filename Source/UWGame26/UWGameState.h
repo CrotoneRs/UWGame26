@@ -18,6 +18,9 @@ public:
 	UPROPERTY(BlueprintReadOnly, Replicated, Category = "GameState")
     float RemainingTime = 0.0f;
 
+	UPROPERTY(BlueprintReadOnly, Replicated, Category = "GameState")
+	float CurrentPoints = 0.0f;
+
 protected:
 
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;

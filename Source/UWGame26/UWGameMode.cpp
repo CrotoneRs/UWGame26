@@ -8,6 +8,9 @@
 
 AUWGameMode::AUWGameMode()
 {
+    PrimaryActorTick.bCanEverTick = true;
+    PrimaryActorTick.bStartWithTickEnabled = true;
+
     DefaultPawnClass = AUWGamePawn::StaticClass();
     GameStateClass = AUWGameState::StaticClass();
 
@@ -25,4 +28,24 @@ void AUWGameMode::BeginPlay()
     }
 
     // LOGs
+}
+
+void AUWGameMode::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime);
+
+    if (AUWGameState* UWGameState = GetGameState<AUWGameState>())
+    {
+        if (UWGameState->RemainingTime > 0.0f)
+        {
+            UWGameState->RemainingTime -= DeltaTime;
+
+            // LOGs
+        }
+
+        if (UWGameState->RemainingTime <= 0.0f)
+        {
+            this->OnEndGame(); // Bleurpint Implementable ..
+        }
+    }
 }
